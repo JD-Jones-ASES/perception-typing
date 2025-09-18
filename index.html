@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perception Typing Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span class="theme-icon">🌙</span>
+        </button>
+
+        <!-- Quit Button (only shown during game) -->
+        <button class="quit-btn" id="quit-btn" onclick="quitGame()" style="display: none;">
+            QUIT
+        </button>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="logo">
+                <h1>PERCEPTION</h1>
+                <div class="subtitle">TYPING CHALLENGE</div>
+            </div>
+            
+            <div class="instructions">
+                <p>🎯 Test your perception and typing speed!</p>
+                <p>Look at the shapes, colors, and words. Answer the questions as quickly as possible.</p>
+                <p>Each round features unique combinations to challenge your visual processing skills.</p>
+            </div>
+
+            <div class="mode-selection">
+                <button class="mode-btn" onclick="startGame('easy')">
+                    <div class="mode-title">EASY MODE</div>
+                    <div class="mode-desc">3 shapes • Count up timer • 3 lives • Unlimited time per question</div>
+                </button>
+                <button class="mode-btn" onclick="startGame('challenge')">
+                    <div class="mode-title">CHALLENGE</div>
+                    <div class="mode-desc">3 shapes • 7 seconds per question • 3 lives • New shapes each question</div>
+                </button>
+                <button class="mode-btn" onclick="startGame('hard')">
+                    <div class="mode-title">HARD MODE</div>
+                    <div class="mode-desc">4 shapes • 7 seconds per question • 3 lives • New shapes each question</div>
+                </button>
+                <button class="mode-btn" onclick="startGame('endless')">
+                    <div class="mode-title">ENDLESS</div>
+                    <div class="mode-desc">Increasing difficulty • 10s per question (decreasing) • 3 lives • Progressive challenge</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="lives">
+                        <span class="info-label">LIVES:</span>
+                        <span id="lives-count">3</span>
+                    </div>
+                    <div class="score">
+                        <span class="info-label">SCORE:</span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="timer">
+                        <span class="info-label">TIME:</span>
+                        <span id="time">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shapes-container" id="shapes-container">
+                <!-- Shapes will be generated here -->
+            </div>
+
+            <div class="question-section">
+                <div class="question" id="question">Ready?</div>
+                <div class="input-container">
+                    <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off">
+                    <button class="submit-btn" onclick="submitAnswer()">SUBMIT</button>
+                </div>
+                
+                <!-- Legend -->
+                <div class="legend">
+                    <div class="legend-title">LEGEND</div>
+                    <div class="legend-content">
+                        <div class="legend-section">
+                            <div class="legend-label">Shapes:</div>
+                            <div class="legend-items">
+                                <div class="legend-item">
+                                    <div class="legend-shape circle"></div>
+                                    <span>Circle</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-shape square"></div>
+                                    <span>Square</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-shape triangle"></div>
+                                    <span>Triangle</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-shape diamond"></div>
+                                    <span>Diamond</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-shape rectangle"></div>
+                                    <span>Rectangle</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="legend-section">
+                            <div class="legend-label">Colors:</div>
+                            <div class="legend-items">
+                                <div class="legend-item">
+                                    <div class="color-sample red"></div>
+                                    <span>Red</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="color-sample blue"></div>
+                                    <span>Blue</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="color-sample yellow"></div>
+                                    <span>Yellow</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="color-sample green"></div>
+                                    <span>Green</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="color-sample purple"></div>
+                                    <span>Purple</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="color-sample orange"></div>
+                                    <span>Orange</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over" class="screen">
+            <div class="game-over-content">
+                <h2>GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="stat-label">FINAL SCORE:</span>
+                        <span id="final-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">TIME:</span>
+                        <span id="final-time">0s</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">ACCURACY:</span>
+                        <span id="accuracy">0%</span>
+                    </div>
+                </div>
+                <div class="game-over-buttons">
+                    <button class="restart-btn" onclick="showMenu()">MENU</button>
+                    <button class="restart-btn" onclick="restartGame()">RESTART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://github.com/JD-Jones-ASES/perception-typing" target="_blank">
+                    🔗 GitHub Repository
+                </a>
+                <a href="https://paypal.me/jdjonestexas" target="_blank">
+                    💖 Support (Tip Jar)
+                </a>
+            </div>
+            <div class="footer-info">
+                🤖 AI Generated • © 2025 JD Jones
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
