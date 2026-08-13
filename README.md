@@ -1,133 +1,55 @@
-# 🎯 PERCEPTION TYPING CHALLENGE
+# Afterimage
 
-A fast-paced web-based game that tests your visual perception and typing speed! Look at shapes, colors, and words, then answer questions as quickly as possible.
+A small, dependency-free perception typing game in the browser. A row of glyphs appears — each with a color, a shape, and a printed word that often lies. Name what you saw, fast enough that the afterimage still holds.
 
+This is a rebuild of an older single-page prototype. The concept is the same; the implementation has shared game logic, keyboard-friendly controls, and no third-party services.
 
-## 🚀 Features
+## Play
 
-- **Multiple Game Modes**: Easy, Challenge, Hard, and Endless modes with varying difficulty
-- **Dynamic Content**: Randomly generated shapes, colors, and words for unlimited replayability
-- **Progressive Difficulty**: Endless mode increases challenge as you progress
-- **Dual Themes**: Switch between dark and light themes
-- **Responsive Design**: Works on desktop, tablet, and mobile devices
-- **Real-time Scoring**: Points awarded based on accuracy and speed
-- **Visual Feedback**: Immediate feedback on correct/incorrect answers
+Open `index.html` in a browser, or serve the folder:
 
-## 🎮 Game Modes
-
-### Easy Mode
-- 3 shapes per round
-- Count-up timer
-- 3 lives
-- Unlimited time per question
-
-### Challenge Mode
-- 3 shapes per round
-- 7 seconds per question
-- 3 lives
-- New shapes each question
-
-### Hard Mode
-- 4 shapes per round
-- 7 seconds per question
-- 3 lives
-- New shapes each question
-
-### Endless Mode
-- Progressive difficulty
-- Starting at 10 seconds per question (decreasing)
-- 3 lives
-- Shapes increase as you progress
-
-## 🎨 Visual Elements
-
-**Shapes**: Circle, Square, Triangle, Diamond, Rectangle
-
-**Colors**: Red, Blue, Yellow, Green, Purple, Orange
-
-**Questions**: Identify the color, shape, or word at specific positions
-
-## 🛠️ Technologies Used
-
-- **HTML5**: Semantic structure and accessibility
-- **CSS3**: Advanced styling with gradients, animations, and responsive design
-- **Vanilla JavaScript**: Game logic, state management, and DOM manipulation
-- **CSS Custom Properties**: Dynamic theming system
-
-## 📁 Project Structure
-
-```
-perception-typing/
-├── index.html          # Main HTML structure
-├── styles.css          # All styling and animations
-├── script.js           # Game logic and functionality
-├── README.md           # Project documentation
-└── LICENSE             # MIT License
+```bash
+python3 -m http.server 8080
 ```
 
-## 🚀 Getting Started
+Then visit `http://localhost:8080`.
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/JD-Jones-ASES/perception-typing.git
-   ```
+1. Pick a trial and press **Begin**.
+2. Read the prompt. Type the color, shape, word, or count, then Enter.
+3. Prefixes count: `tri` is triangle, `vio` is purple. Chips work on a phone.
+4. Escape leaves the run. A short review follows.
 
-2. **Navigate to the project directory**:
-   ```bash
-   cd perception-typing
-   ```
+Safelight and daylight palettes, sound, last-used mode, and records stay in `localStorage` on that browser. Nothing is sent anywhere.
 
-3. **Open in your browser**:
-   ```bash
-   # Simply open index.html in your preferred web browser
-   # Or use a local server for development:
-   python -m http.server 8000
-   # Then visit http://localhost:8000
-   ```
+## Trials
 
-## 🎯 How to Play
+- **Warmup** — eight untimed glances, legend on the desk
+- **Trial** — twenty prompts, seven seconds, three misses
+- **Flash** — the field vanishes; type the afterimage
+- **Drift** — the board grows, the clock shrinks, interference ramps until three misses
+- **Daily** — today’s twenty, seeded from the calendar date so every machine sees the same sequence
 
-1. Select a game mode from the main menu
-2. Look at the displayed shapes, colors, and words
-3. Answer the question as quickly as possible
-4. Type your answer and press Enter or click Submit
-5. Earn points based on speed and accuracy
-6. Keep playing until you run out of lives!
+The printed word is often a conflicting color or shape name. When the prompt says **Ink of RED**, answer the paint, not the letters. Fills also carry a texture, so color is not the only cue.
 
-## 🏆 Scoring System
+## Files
 
-- **Base Score**: 10 points per correct answer
-- **Speed Bonus**: Up to 5 additional points for quick responses
-- **Difficulty Bonus**: 
-  - Hard Mode: +5 points
-  - Endless Mode: Points increase with round number
+```
+index.html      Menu, trial, and summary views
+app.js          UI and session flow
+game.js         Boards, prompts, matching, and scoring
+styles.css      Layout and darkroom theme
+favicon.svg     App icon
+test/           Node tests for game.js
+```
 
-## 📱 Browser Compatibility
+## Tests
 
-- Chrome 88+
-- Firefox 85+
-- Safari 14+
-- Edge 88+
+Node 18+ is enough. No install step.
 
-## 🤝 Contributing
+```bash
+npm test
+```
 
-Contributions are welcome! Feel free to:
+## License
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-
-## 👨‍💻 Author
-
-**JD Jones** - [GitHub](https://github.com/JD-Jones-ASES)
-
----
-
-🤖 *This game was created with AI assistance*
+MIT License. Copyright (c) 2025-2026 JD Jones. See [LICENSE](LICENSE).
