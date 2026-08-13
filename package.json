@@ -1,0 +1,9 @@
+{
+  "name": "afterimage",
+  "private": true,
+  "description": "A darkroom perception-typing trial for color, shape, and word.",
+  "scripts": {
+    "test": "node --test test/game.test.js",
+    "start": "python3 -m http.server 8080"
+  }
+}

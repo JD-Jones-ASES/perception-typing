@@ -1,192 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perception Typing Game</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Afterimage is a perception typing trial: glance at color, shape, and word, then type what you saw.">
+  <title>Afterimage</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="game-container">
-        <!-- Theme Toggle -->
-        <button class="theme-toggle" onclick="toggleTheme()">
-            <span class="theme-icon">🌙</span>
-        </button>
+  <a class="skip-link" href="#app">Skip to content</a>
 
-        <!-- Quit Button (only shown during game) -->
-        <button class="quit-btn" id="quit-btn" onclick="quitGame()" style="display: none;">
-            QUIT
-        </button>
-
-        <!-- Main Menu -->
-        <div id="main-menu" class="screen active">
-            <div class="logo">
-                <h1>PERCEPTION</h1>
-                <div class="subtitle">TYPING CHALLENGE</div>
-            </div>
-            
-            <div class="instructions">
-                <p>🎯 Test your perception and typing speed!</p>
-                <p>Look at the shapes, colors, and words. Answer the questions as quickly as possible.</p>
-                <p>Each round features unique combinations to challenge your visual processing skills.</p>
-            </div>
-
-            <div class="mode-selection">
-                <button class="mode-btn" onclick="startGame('easy')">
-                    <div class="mode-title">EASY MODE</div>
-                    <div class="mode-desc">3 shapes • Count up timer • 3 lives • Unlimited time per question</div>
-                </button>
-                <button class="mode-btn" onclick="startGame('challenge')">
-                    <div class="mode-title">CHALLENGE</div>
-                    <div class="mode-desc">3 shapes • 7 seconds per question • 3 lives • New shapes each question</div>
-                </button>
-                <button class="mode-btn" onclick="startGame('hard')">
-                    <div class="mode-title">HARD MODE</div>
-                    <div class="mode-desc">4 shapes • 7 seconds per question • 3 lives • New shapes each question</div>
-                </button>
-                <button class="mode-btn" onclick="startGame('endless')">
-                    <div class="mode-title">ENDLESS</div>
-                    <div class="mode-desc">Increasing difficulty • 10s per question (decreasing) • 3 lives • Progressive challenge</div>
-                </button>
-            </div>
-        </div>
-
-        <!-- Game Screen -->
-        <div id="game-screen" class="screen">
-            <div class="game-header">
-                <div class="game-info">
-                    <div class="lives">
-                        <span class="info-label">LIVES:</span>
-                        <span id="lives-count">3</span>
-                    </div>
-                    <div class="score">
-                        <span class="info-label">SCORE:</span>
-                        <span id="score">0</span>
-                    </div>
-                    <div class="timer">
-                        <span class="info-label">TIME:</span>
-                        <span id="time">0</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="shapes-container" id="shapes-container">
-                <!-- Shapes will be generated here -->
-            </div>
-
-            <div class="question-section">
-                <div class="question" id="question">Ready?</div>
-                <div class="input-container">
-                    <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off">
-                    <button class="submit-btn" onclick="submitAnswer()">SUBMIT</button>
-                </div>
-                
-                <!-- Legend -->
-                <div class="legend">
-                    <div class="legend-title">LEGEND</div>
-                    <div class="legend-content">
-                        <div class="legend-section">
-                            <div class="legend-label">Shapes:</div>
-                            <div class="legend-items">
-                                <div class="legend-item">
-                                    <div class="legend-shape circle"></div>
-                                    <span>Circle</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="legend-shape square"></div>
-                                    <span>Square</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="legend-shape triangle"></div>
-                                    <span>Triangle</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="legend-shape diamond"></div>
-                                    <span>Diamond</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="legend-shape rectangle"></div>
-                                    <span>Rectangle</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="legend-section">
-                            <div class="legend-label">Colors:</div>
-                            <div class="legend-items">
-                                <div class="legend-item">
-                                    <div class="color-sample red"></div>
-                                    <span>Red</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="color-sample blue"></div>
-                                    <span>Blue</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="color-sample yellow"></div>
-                                    <span>Yellow</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="color-sample green"></div>
-                                    <span>Green</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="color-sample purple"></div>
-                                    <span>Purple</span>
-                                </div>
-                                <div class="legend-item">
-                                    <div class="color-sample orange"></div>
-                                    <span>Orange</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Game Over Screen -->
-        <div id="game-over" class="screen">
-            <div class="game-over-content">
-                <h2>GAME OVER</h2>
-                <div class="final-stats">
-                    <div class="stat">
-                        <span class="stat-label">FINAL SCORE:</span>
-                        <span id="final-score">0</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-label">TIME:</span>
-                        <span id="final-time">0s</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-label">ACCURACY:</span>
-                        <span id="accuracy">0%</span>
-                    </div>
-                </div>
-                <div class="game-over-buttons">
-                    <button class="restart-btn" onclick="showMenu()">MENU</button>
-                    <button class="restart-btn" onclick="restartGame()">RESTART</button>
-                </div>
-            </div>
-        </div>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="haze"></div>
+    <svg class="landscape" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="lamp-glow" cx="86%" cy="8%" r="42%">
+          <stop offset="0%" stop-color="#e24a4a" stop-opacity="0.42"></stop>
+          <stop offset="55%" stop-color="#e24a4a" stop-opacity="0.08"></stop>
+          <stop offset="100%" stop-color="#e24a4a" stop-opacity="0"></stop>
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="640" fill="url(#lamp-glow)"></rect>
+      <g class="optotypes" fill="currentColor">
+        <text x="70" y="120" font-size="54">E</text>
+        <text x="160" y="168" font-size="36">F P</text>
+        <text x="70" y="220" font-size="26">T O Z</text>
+        <text x="980" y="430" font-size="48">L</text>
+        <text x="1060" y="478" font-size="30">P E</text>
+        <text x="980" y="526" font-size="22">D F C</text>
+      </g>
+      <g class="lamp">
+        <rect x="1008" y="0" width="6" height="72" rx="2"></rect>
+        <path d="M980 72h62l-8 28H988z"></path>
+        <ellipse cx="1011" cy="108" rx="28" ry="10"></ellipse>
+      </g>
+      <g class="aperture" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="140" cy="500" r="54"></circle>
+        <circle cx="140" cy="500" r="18"></circle>
+        <path d="M140 446 L162 488 L118 488 Z"></path>
+        <path d="M186 478 L154 512 L186 534 Z"></path>
+        <path d="M168 548 L140 518 L112 548 Z"></path>
+        <path d="M94 534 L126 512 L94 478 Z"></path>
+        <path d="M94 488 L126 488 L112 456 Z"></path>
+        <path d="M168 456 L154 488 L186 488 Z"></path>
+      </g>
+    </svg>
+    <div class="motes">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
     </div>
+  </div>
 
-    <!-- Footer -->
-    <div class="footer">
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="https://github.com/JD-Jones-ASES/perception-typing" target="_blank">
-                    🔗 GitHub Repository
-                </a>
-                <a href="https://paypal.me/jdjonestexas" target="_blank">
-                    💖 Support (Tip Jar)
-                </a>
-            </div>
-            <div class="footer-info">
-                🤖 AI Generated • © 2025 JD Jones
-            </div>
+  <main class="app" id="app">
+    <header class="masthead">
+      <div class="masthead-row">
+        <p class="eyebrow">Perception typing</p>
+        <div class="mast-actions">
+          <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false">
+            <span class="theme-mark" aria-hidden="true"></span>
+            <span id="theme-label">Safelight</span>
+          </button>
+          <button type="button" class="icon-btn" id="sound-btn" aria-pressed="true" aria-label="Sound on">
+            Sound
+          </button>
         </div>
-    </div>
+      </div>
+      <h1>Afterimage</h1>
+      <p class="lede">A darkroom trial for the glance between seeing and naming. Color, shape, and a printed word share a card. Type what remains.</p>
+    </header>
 
-    <script src="script.js"></script>
+    <section class="panel" id="view-menu">
+      <h2 class="panel-title">Choose a trial</h2>
+      <div class="choice-grid" id="mode-grid"></div>
+      <button type="button" class="btn primary" id="start-btn">Begin</button>
+
+      <div class="split">
+        <section>
+          <h3 class="subhead">How it works</h3>
+          <p class="copy">Each card holds a shape, a color, and a word. The word often lies. Count, locate, or name an attribute, then type the answer and press Enter. Prefixes count: <code>tri</code> is triangle, <code>vio</code> is purple. You can also tap a chip.</p>
+          <p class="copy">In Flash, the field is taken away. In Drift, it grows and the clock tightens. Daily uses today’s date as a seed, so everyone sees the same twenty.</p>
+          <div class="legend" id="legend"></div>
+        </section>
+        <section>
+          <h3 class="subhead">Records</h3>
+          <p class="copy quiet">Kept in this browser. Nothing is sent anywhere.</p>
+          <ul class="records" id="records"></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel" id="view-play" hidden>
+      <div class="play-top">
+        <ul class="stats">
+          <li>
+            <span>Score</span>
+            <strong id="stat-score">0</strong>
+          </li>
+          <li>
+            <span>Streak</span>
+            <strong id="stat-streak">0</strong>
+          </li>
+          <li id="lives-stat">
+            <span>Lives</span>
+            <strong id="stat-lives" class="lives"></strong>
+          </li>
+          <li>
+            <span id="clock-label">Time</span>
+            <strong id="stat-clock">—</strong>
+          </li>
+        </ul>
+        <button type="button" class="btn ghost" id="leave-btn">Leave</button>
+      </div>
+
+      <p class="prompt-kicker" id="progress-kicker">Prompt 1</p>
+      <div class="stage">
+        <div class="iris" id="iris" aria-hidden="true"></div>
+        <div class="field" id="field"></div>
+      </div>
+      <p class="prompt" id="prompt">Look.</p>
+      <p class="hint" id="hint" hidden></p>
+
+      <form class="answer-row" id="answer-form">
+        <label class="visually-hidden" for="answer-input">Answer</label>
+        <input id="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Type what you saw">
+        <button type="submit" class="btn primary" id="submit-btn">Enter</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <p class="feedback" id="feedback"></p>
+      <div class="legend compact" id="play-key" hidden></div>
+      <p class="kbd-hint">Enter submits. Escape leaves. Chips work on a phone.</p>
+    </section>
+
+    <section class="panel" id="view-summary" hidden>
+      <h2 class="panel-title" id="summary-title">Trial complete</h2>
+      <ul class="summary-grid" id="summary-grid"></ul>
+      <div class="review" id="review"></div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="again-btn">Run it again</button>
+        <button type="button" class="btn ghost" id="menu-btn">Change trial</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Open-source perception game. MIT License.</p>
+      <p>
+        <a href="https://github.com/JD-Jones-ASES/perception-typing" target="_blank" rel="noopener noreferrer">Source</a>
+        ·
+        <a href="https://paypal.me/jdjonestexas" target="_blank" rel="noopener noreferrer">Tip jar</a>
+      </p>
+    </footer>
+  </main>
+
+  <div class="overlay" id="leave" hidden>
+    <div class="overlay-card" role="dialog" aria-labelledby="leave-title" aria-modal="true">
+      <h2 id="leave-title">Leave this trial?</h2>
+      <p>The current run will be recorded as unfinished.</p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="leave-cancel">Keep going</button>
+        <button type="button" class="btn primary" id="leave-confirm">Leave</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="visually-hidden" id="live" aria-live="polite"></div>
+
+  <script src="game.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
