@@ -29,12 +29,12 @@
   --optotype: rgba(232, 238, 244, 0.06);
   --lamp: #c44545;
   --lamp-glow: rgba(226, 74, 74, 0.55);
-  --glyph-red: #d55e00;
-  --glyph-blue: #3a9fd4;
-  --glyph-yellow: #e0c04a;
-  --glyph-green: #2fbf8a;
-  --glyph-purple: #d48bb8;
-  --glyph-orange: #e69f00;
+  --glyph-red: #ef3a3a;
+  --glyph-blue: #3a9ee8;
+  --glyph-yellow: #f0c93a;
+  --glyph-green: #2ecf7a;
+  --glyph-purple: #9d4edd;
+  --glyph-orange: #ff7f1f;
 }
 
 [data-theme="daylight"] {
@@ -63,12 +63,12 @@
   --optotype: rgba(28, 36, 48, 0.08);
   --lamp: #c44545;
   --lamp-glow: rgba(196, 69, 69, 0.4);
-  --glyph-red: #c44e00;
-  --glyph-blue: #0072b2;
-  --glyph-yellow: #a88800;
-  --glyph-green: #007a58;
-  --glyph-purple: #b55a90;
-  --glyph-orange: #c47a00;
+  --glyph-red: #e02424;
+  --glyph-blue: #0077c8;
+  --glyph-yellow: #c9a008;
+  --glyph-green: #0a8f5a;
+  --glyph-purple: #7c3aed;
+  --glyph-orange: #e86b12;
 }
 
 *,
